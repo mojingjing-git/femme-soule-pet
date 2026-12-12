@@ -1,0 +1,191 @@
+{
+  "name": "jiugui-pet-final",
+  "canvas_size": [
+    512,
+    512
+  ],
+  "default_facing": "left",
+  "selection": {
+    "drink_sip": "luna",
+    "drag_dangling": "astra",
+    "drunk_dizzy": "luna",
+    "poke_shock": "sol",
+    "run_panic": "luna",
+    "happy_vibing": "luna",
+    "sleep_passed_out": "sol",
+    "side_peek": "luna",
+    "angry_bonk": "sol",
+    "idle_stare": "sol",
+    "peek_hide": "sol",
+    "walk": "astra"
+  },
+  "states": {
+    "drink_sip": {
+      "frames": [
+        "drink_sip_01.png",
+        "drink_sip_02.png",
+        "drink_sip_03.png",
+        "drink_sip_04.png",
+        "drink_sip_05.png",
+        "drink_sip_06.png"
+      ],
+      "frame_ms": 110,
+      "loop": false,
+      "anchor": "bottom",
+      "description": "6-frame drinking sequence: stare -> raise -> chug A -> gulp B -> lower -> satisfied sigh",
+      "source_model": "luna"
+    },
+    "drag_dangling": {
+      "frames": [
+        "drag_dangling_01.png",
+        "drag_dangling_02.png",
+        "drag_dangling_03.png",
+        "drag_dangling_04.png"
+      ],
+      "frame_ms": 90,
+      "loop": true,
+      "anchor": "center",
+      "description": "原设哥特裙装+白手套+拼接袜+大尾巴悬空拎起（4 相位）",
+      "source_model": "astra",
+      "drag_physics": {
+        "mode": "pendulum_angle",
+        "pivot_norm": [
+          0.5,
+          0.16
+        ],
+        "left_swing_frame": 0,
+        "center_kick_frames": [
+          1,
+          3
+        ],
+        "right_swing_frame": 2,
+        "angle_threshold_deg": 10.5,
+        "kick_frame_ms": 230
+      }
+    },
+    "drunk_dizzy": {
+      "frames": [
+        "drunk_dizzy_01.png",
+        "drunk_dizzy_02.png",
+        "drunk_dizzy_03.png",
+        "drunk_dizzy_04.png"
+      ],
+      "frame_ms": 95,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "Tipsy spiral-eye sway with original slender face (4-phase cycle)",
+      "source_model": "luna"
+    },
+    "poke_shock": {
+      "frames": [
+        "poke_shock_01.png",
+        "poke_shock_02.png",
+        "poke_shock_03.png"
+      ],
+      "frame_ms": 80,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "被戳惊吓炸毛（3 帧）",
+      "source_model": "sol"
+    },
+    "run_panic": {
+      "frames": [
+        "run_panic_01.png",
+        "run_panic_02.png",
+        "run_panic_03.png",
+        "run_panic_04.png"
+      ],
+      "frame_ms": 80,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "High-speed panicked sprint away from cursor (4-phase hair wave)",
+      "source_model": "luna"
+    },
+    "happy_vibing": {
+      "frames": [
+        "happy_vibing_01.png",
+        "happy_vibing_02.png",
+        "happy_vibing_03.png",
+        "happy_vibing_04.png"
+      ],
+      "frame_ms": 90,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "Happy chaotic head-bobbing (4-phase arc: left -> squash mid -> right -> bounce mid)",
+      "source_model": "luna"
+    },
+    "sleep_passed_out": {
+      "frames": [
+        "sleep_passed_out_01.png",
+        "sleep_passed_out_02.png",
+        "sleep_passed_out_03.png",
+        "sleep_passed_out_04.png"
+      ],
+      "frame_ms": 160,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "喝断片趴底呼呼大睡（4 相位呼吸）",
+      "source_model": "sol"
+    },
+    "side_peek": {
+      "frames": [
+        "side_peek_01.png",
+        "side_peek_02.png",
+        "side_peek_03.png"
+      ],
+      "frame_ms": 95,
+      "loop": true,
+      "anchor": "right",
+      "description": "Sideways peek from right screen edge (3-frame boil; mirror for left)",
+      "source_model": "luna"
+    },
+    "angry_bonk": {
+      "frames": [
+        "angry_bonk_01.png",
+        "angry_bonk_02.png",
+        "angry_bonk_03.png"
+      ],
+      "frame_ms": 80,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "连戳暴走怒气预警（3 帧）",
+      "source_model": "sol"
+    },
+    "idle_stare": {
+      "frames": [
+        "idle_stare_01.png",
+        "idle_stare_02.png",
+        "idle_stare_03.png"
+      ],
+      "frame_ms": 95,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "停步发呆盯人（3 帧沸腾线）",
+      "source_model": "sol"
+    },
+    "peek_hide": {
+      "frames": [
+        "peek_hide_01.png",
+        "peek_hide_02.png",
+        "peek_hide_03.png"
+      ],
+      "frame_ms": 100,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "超低缩头暗中观察（3 帧）",
+      "source_model": "sol"
+    },
+    "walk": {
+      "frames": [
+        "walk_01.png",
+        "walk_02.png",
+        "walk_03.png"
+      ],
+      "frame_ms": 80,
+      "loop": true,
+      "anchor": "bottom",
+      "description": "原 GIF 提取 3 帧巡逻循环",
+      "source_model": "astra"
+    }
+  }
+}

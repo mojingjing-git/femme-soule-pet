@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>JiuguiPet</AssemblyName>
+    <RootNamespace>JiuguiPet</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>酒诡桌宠</Product>
+    <PublishSingleFile>true</PublishSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\sprites_final\*.png"
+                      Exclude="..\..\assets\sprites_final\_*.png"
+                      LogicalName="sprites/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\assets\sprites_final\manifest.json"
+                      LogicalName="sprites/manifest.json" />
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+    <EmbeddedResource Include="..\..\assets\audio\poke.wav" LogicalName="audio/poke.wav" />
+  </ItemGroup>
+</Project>

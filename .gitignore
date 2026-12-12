@@ -1,0 +1,32 @@
+# Build artifacts & release binaries (distributed via GitHub Releases)
+src/**/bin/
+src/**/obj/
+dist/
+dist-standalone/
+
+# Local preview, promo website, and video production workspace (contains copyrighted BGM & large renders)
+promo-video/
+site/
+preview.html
+scripts/
+
+# Working / multi-model comparison assets (only assets/sprites_final/ and assets/audio/poke.wav are tracked)
+assets/*
+!assets/sprites_final/
+!assets/audio/
+assets/sprites_final/_*.png
+assets/sprites_final/selection.json
+assets/audio/*
+!assets/audio/poke.wav
+
+# Docs internal generation briefs
+docs/gpt-image-asset-brief.md
+docs/full-41-batch-spec.md
+
+# OS / IDE clutter
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
