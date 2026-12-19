@@ -1,0 +1,46 @@
+name: One-time Windows startup check
+on:
+  push:
+    branches: [dot/windows-startup-check-20261219]
+    paths: ['.github/workflows/dot-windows-startup-check.yml']
+permissions: {}
+jobs:
+  startup:
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - name: Verify and launch the published v1.0.0 standalone
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $file = Join-Path $env:RUNNER_TEMP 'FemmeSoulePet-v1.0.0-win-x64-standalone.exe'
+          Invoke-WebRequest -Uri 'https://github.com/mojingjing-git/femme-soule-pet/releases/download/v1.0.0/FemmeSoulePet-v1.0.0-win-x64-standalone.exe' -OutFile $file -TimeoutSec 90
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant()
+          if ($hash -ne '84e160637d4257f584abe50d54fb58354c9ff7a42c4f20bd9bc7a089251ed856') { throw "Unexpected SHA-256: $hash" }
+          Write-Host "SHA-256 verified: $hash"
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber,OSArchitecture | Format-List
+          dotnet --list-runtimes
+          $start = Get-Date
+          $proc = $null
+          try {
+            $proc = Start-Process -FilePath $file -WorkingDirectory $env:RUNNER_TEMP -PassThru
+            Write-Host "Started process PID={$($proc.Id)}"
+            foreach ($interval in @(5,10)) {
+              Start-Sleep -Seconds $interval
+              $proc.Refresh()
+              if ($proc.HasExited) { throw "Process exited during startup; exit code $($proc.ExitCode)" }
+              Write-Host "Process alive at $([int]((Get-Date)-$start).TotalSeconds)s"
+            }
+          } catch {
+            Start-Sleep -Seconds 2
+            Get-WinEvent -FilterHashtable @{LogName='Application';StartTime=$start;Id=1000,1001,1026} -ErrorAction SilentlyContinue |
+              Where-Object { $_.Message -match 'FemmeSoulePet|JiuguiPet' } |
+              Select-Object -First 5 TimeCreated,Id,ProviderName,Message | Format-List
+            throw
+          } finally {
+            if ($null -ne $proc -and -not $proc.HasExited) {
+              $proc.Kill()
+              $null = $proc.WaitForExit(5000)
+            }
+            Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
+          }
